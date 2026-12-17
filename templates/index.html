@@ -1,0 +1,64 @@
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        min-height: 100vh;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    h1 {
+        color: white;
+        margin-bottom: 20px;
+    }
+    form {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        width: 320px;
+    }
+    select, input {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        box-sizing: border-box;
+    }
+    button {
+        width: 100%;
+        padding: 12px;
+        background: #667eea;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #5a67d8;
+    }
+    h2 {
+        color: white;
+        margin-top: 20px;
+    }
+</style> 
+<h1>Bengaluru House Price</h1>
+
+<form action="/predict" method="post">
+    Location:
+    <select name="location">
+        {% for loc in locations %}
+        <option value="{{ loc }}">{{ loc }}</option>
+        {% endfor %}
+    </select><br><br>
+    Total Sqft: <input type="number" name="sqft" required><br><br>
+    Bathrooms: <input type="number" name="bath" required><br><br>
+    BHK: <input type="number" name="bhk" required><br><br>
+    <button type="submit">Predict Price</button>
+</form>
+
+<h2>{{ result }}</h2>
